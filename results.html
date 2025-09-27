@@ -1,0 +1,75 @@
+results.html
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>کبوتر بازی رزلٹ</title>
+  <style>
+    :root{--accent:#2b9b4a;--muted:#f1f1f1;--text:#222}
+    body{font-family:Tahoma, "Noto Nastaliq Urdu", sans-serif;background:#fbfbfb;color:var(--text);margin:0;padding:18px}
+    header{background:var(--accent);color:#fff;padding:12px;border-radius:8px;margin-bottom:14px;text-align:center}
+    .wrap{max-width:960px;margin:0 auto}
+    .card{background:#fff;border-radius:8px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:12px}
+    label{display:block;margin:6px 0 4px;font-weight:600}
+    input[type="text"], input[type="number"], select{width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;box-sizing:border-box}
+    .row{display:flex;gap:10px}
+    .col{flex:1}
+    .small{width:150px}
+    button{background:var(--accent);color:#fff;border:0;padding:8px 10px;border-radius:6px;cursor:pointer}
+    button.alt{background:#666}
+    table{width:100%;border-collapse:collapse;margin-top:10px}
+    th,td{border:1px solid #e6e6e6;padding:8px;text-align:center}
+    th{background:#fafafa}
+    .actions button{margin:2px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .muted{color:#666;font-size:13px}
+    .top-actions{display:flex;gap:8px;justify-content:space-between;align-items:center}
+    @media (max-width:720px){ .row{flex-direction:column} .small{width:100%} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><h1 style="margin:0;font-size:20px">کبوتر بازی — رزلٹس اینڈ ٹائم ریکارڈ</h1></header>
+    <div class="card">
+      <div class="top-actions">
+        <div style="flex:1">
+          <div class="muted">نیا رزلٹ شامل کریں — "Record Start Now" یا "Record End Now" سے موجودہ وقت لگا دیں</div>
+        </div>
+        <div>
+          <button id="exportBtn" title="Export CSV">CSV ایکسپورٹ</button>
+        </div>
+      </div>
+      <form id="entryForm" onsubmit="return false;">
+        <div class="row" style="margin-top:8px">
+          <div class="col">
+            <label>پوزیشن (خالی چھوڑیں تو خود نمبر لگے گا)</label>
+            <input id="positionInput" type="number" min="1" placeholder="مثال: 1" />
+          </div>
+          <div class="col">
+            <label>کبوتر نمبر</label>
+            <input id="pigeonInput" type="text" placeholder="مثال: 727" required />
+          </div>
+          <div class="col">
+            <label>اسٹیٹس</label>
+            <select id="statusInput">
+              <option value="کامیاب">کامیاب</option>
+              <option value="ناکام">ناکام</option>
+              <option value="منتظر">منتظر</option>
+            </select>
+          </div>
+        </div>
+        <div class="row" style="margin-top:8px;align-items:center">
+          <div class="col">
+            <label>Start Time</label>
+            <input id="startDisplay" type="text" placeholder="Start دکھائی جائے گی" readonly />
+            <input id="startISO" type="hidden" />
+          </div>
+          <div class="col">
+            <label>End Time</label>
+            <input id="endDisplay" type="text" placeholder="End دکھائی جائے گی" readonly />
+            <input id="endISO" type="hidden" />
+          </div>
+          <div class="small" style="display:flex;flex-direction:column;gap:6px">
+            <label>&nbsp;</label>
+            <button id="recordStartB
